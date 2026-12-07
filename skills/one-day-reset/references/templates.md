@@ -63,12 +63,12 @@ Update this file incrementally after every answered question so the user can pau
 
 ---
 
-## 2. `./life-game-board.md` (Section VII: The 6-Component Video Game Forcefield)
+## 2. `./life-game-board.md` (Section VII: The Six Components)
 
 Generated upon completing Part 3. This becomes the user's living compass for `check in` and `steer` sessions.
 
 ```markdown
-# Life Video Game Board
+# Life Game Board
 
 - **Reset Date**: YYYY-MM-DD
 - **Identity Flip**: ~~<Old Identity from Q9>~~ → **<New Identity from Q13>**

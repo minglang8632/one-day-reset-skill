@@ -5,111 +5,98 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-# One-Day Life Reset — オープンソース Agent Skill
+# 1日で人生をリセットする
 
-**Dan Koe の話題のエッセイ [「How to fix your entire life in 1 day」](https://letters.thedankoe.com/) のメソッドを、忠実かつ対話的に実行できる Agent Skill です。**
+**Dan Koe のエッセイ [『How to fix your entire life in 1 day』](https://letters.thedankoe.com/) のプロトコルを、1問ずつ、あなた自身の言葉で進めていくためのオープンソース Agent Skill です。**
 
-多くの人は記事をブックマークして納得しただけで、翌朝には元のオートパイロットに戻ってしまいます。このスキルは、**朝の心理的掘り下げ（14問）**、**日中のオートパイロット割り込み（定時6回＋内省3問）**、**夜の統合（7問＋制約）**、**人生をビデオゲーム化する6要素ボード**、そして**サイバネティクスによる継続的な軌道修正**までを、ローカルの AI エージェント上で状態保存しながら実行できるワークフローにします。
+エッセイを読んでブックマークしても、翌朝にはいつもの惰性に戻ってしまう。そんな人がほとんどです。この Skill は、プロトコル全体を「実際にやること」に変えます。朝は核心を突く問いに向き合い、日中はカレンダーの通知で惰性を断ち切り、夜に1日の気づきをまとめ、その後は「人生ゲームボード」を見ながら前に進みます。
 
----
+## AI はあなたの代わりに答えない
 
-## 設計の中核原則：AI に思考を外注しない
+エッセイにはこう書かれています。
 
-原文で Dan はこう明確に警告しています。
+> *「この内省を AI に任せようとしないでください。自分の頭にかかっているリミッターを、自分で外してほしいのです。」*
 
-> *"Do not attempt to outsource this contemplation to AI. I want you to break past the limiter that is on your mind."*（この内省を AI に外注しないでください。あなた自身の頭にあるリミッターを突破してほしいのです。）
+多くの「AI ライフコーチ」はこれを無視して、整ったビジョンを代わりに書いてしまいます。この Skill ではそれを禁止しています。エージェントがするのは次のことだけです。
 
-多くの「AI ライフコーチ」プロンプトはこの原則を破り、ありきたりなビジョンを代わりに書いてしまいます。**本スキルでは、AI があなたの代わりに答えを書くことを厳禁しています。** エージェントは次の4つの役割に徹します。
+- **質問は1回に1つ。** 直前の答えから見えてくることを短く映し返します。
+- 「自分は意志が弱いだけ」のような無難な言い訳には、**一度だけ問い返します。**
+- **あなたの言葉をそのまま** `reset-journal.md` に保存します。1日のどこで中断しても、続きから再開できます。
+- **答えをもとに仕組みを組み立てます。** 日中の通知用カレンダーファイルと、夜に完成する6要素の人生ゲームボードです。
 
-1. **ソクラテス式の鏡**：**1ターン1問のみ**（簡潔な返答）で問いかけ、長文アンケートに圧倒されずに深く内省できる状態を保ちます。
-2. **アドラー心理学ベースの言い訳フィルター**：原文のレンズ（アイデンティティ優先・アドラーの目的論・アイデンティティ防衛）を使い、「規律が足りないだけ」のような表面的な言い訳を1回だけ鋭く問い返します。
-3. **状態保持スクライブ（`reset-journal.md`）**：回答ごとに**あなた自身の生の言葉**をローカル Markdown に保存。朝・昼・夜でターミナルを閉じても、途中からそのまま再開できます。
-4. **システムビルダー（`autopilot-interrupts.ics` + `life-game-board.md`）**：朝のワーク完了後に、6つの定時割り込み＋Q9の旧アイデンティティを組み込んだ3つの内省プロンプトを `.ics` カレンダーファイルとして出力。夜には**人生ゲーム化6要素ボード**を生成します。
+## 1日の流れ
 
----
+| パート | タイミング | 内容 | できあがるもの |
+| :--- | :--- | :--- | :--- |
+| 1. 朝の掘り下げ | 朝、30〜60分 | 14の問い：我慢し続けている不満、行動が示す本当の望み、アンチビジョン、手放すべき古いアイデンティティ、最小限のビジョン | `reset-journal.md` |
+| 2. 惰性を断ち切る | 日中 | 決まった時刻の6つの問い（11:00、13:30、15:15、17:00、19:30、21:00）と、散歩や通勤中に考える3つの問い | Apple・Google・Outlook カレンダーに取り込める `autopilot-interrupts.ics` |
+| 3. 夜のまとめ | 夜 | 7つの問いと、譲れない制約 | `life-game-board.md`：アンチビジョン、ビジョン、1年のミッション、1か月のボス戦、日々のレバー、ルール |
+| デイリーチェックイン | 毎日 | レバーは動いたか。新しい自分として動いたか、古い自分を守っていたか | ボード上の毎日の記録 |
+| 週次の軌道修正 | 毎週日曜 | 現状を把握し、ずれを比べ、来週の変更を1つ決める | 更新された計画 |
 
-## プロトコル全体構成
+## コマンド
 
-| フェーズ | 呼び出しコマンド | 生成物 |
-| :--- | :--- | :--- |
-| **Part 1：朝の心理的掘り下げ** | `1日リセットを開始` / `start one day reset` | 原文の全14問（停滞の痛み → アドラー的隠れた動機 → アンチビジョン → アイデンティティ反転 → ビジョン MVP）を `reset-journal.md` に記録 |
-| **Part 2：日中の割り込み** | *（Q14後に自動生成）* / `interrupt` | `autopilot-interrupts.ics`（11:00 / 13:30 / 15:15 / 17:00 / 19:30 / 21:00 ＋ 移動中の3問）を出力。Apple / Google / Outlook カレンダー対応 |
-| **Part 3：夜の統合とゲーム化** | `夜の振り返り` / `evening` | 7問＋制約（Constraints）から `life-game-board.md`（アンチビジョン、ビジョン、1年ミッション、1ヶ月ボス戦、日々のレバー、制約ルール）を生成 |
-| **継続：デイリーチェックイン** | `チェックイン` / `check in` | 日々のレバーの実行確認（「言葉ではなく行動だけを信じる」）＋新アイデンティティか防衛反応かの確認 |
-| **継続：週次サイバネティクス軌道修正** | `軌道修正` / `steer` | 週次フィードバックループ（目標 → 行動 → 感知 → 比較 → 反復） |
+どの言語でも構いません。以下は一例です。
 
----
+| | 日本語 | English | 中文 | 한국어 |
+| :--- | :--- | :--- | :--- | :--- |
+| 開始 | `人生リセットを始める` | `start a life reset` | `开始人生重启` | `인생 리셋 시작` |
+| 夜 | `夜の振り返り` | `evening` | `晚间复盘` | `저녁 정리` |
+| 毎日 | `チェックイン` | `check in` | `打卡` | `체크인` |
+| 毎週 | `軌道修正` | `steer` | `每周纠偏` | `궤도 수정` |
 
-## 対応ツール一覧
+## インストール
 
-| ツール | 対応形式 | 使い方 |
-| :--- | :--- | :--- |
-| **Claude Code** | ネイティブ Skill（`SKILL.md`） | `skills/one-day-reset` を `~/.claude/skills/one-day-reset` にコピー |
-| **Codex CLI** | ネイティブ Skill（`SKILL.md`） | `skills/one-day-reset` を `~/.codex/skills/one-day-reset` にコピー |
-| **OpenClaw / Antigravity / Cursor** | ネイティブ Skill（`SKILL.md`） | 各エージェントの skills ディレクトリに `skills/one-day-reset` をコピー |
-| **ChatGPT / Claude.ai / Gemini** | コピペ用プロンプト | [`prompts/universal-prompt-ja.md`](prompts/universal-prompt-ja.md) を新規チャットに貼り付け |
-
-*注：Web チャット型 AI はローカルファイルや `.ics` を自動保存できないため、コピペ版ではコードブロックとして出力します。*
-
----
-
-## クイックスタート
-
-### 方法 A：Claude Code / Codex CLI（ネイティブ Skill）
+### Claude Code / Codex CLI
 
 ```bash
 git clone https://github.com/minglang8632/one-day-reset-skill.git
 
-# Claude Code の場合
+# Claude Code
 mkdir -p ~/.claude/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/one-day-reset
+cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
 
-# Codex CLI の場合
+# Codex CLI
 mkdir -p ~/.codex/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/one-day-reset
+cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-ログを保存したいフォルダでエージェントを開き、次のように伝えてください。
+記録を保存したい個人用フォルダでエージェントを開き、`人生リセットを始める` と伝えてください。
 
-```text
-1日ライフリセットを始めて
-```
+### ChatGPT・Claude.ai・Gemini などのチャットアプリ
 
-### 方法 B：ChatGPT / Claude.ai / Gemini（セットアップ不要）
+チャットアプリでは Skill ファイルを読み込めないため、単体プロンプトを使います。
 
-1. 使用したい言語のプロンプトを開きます：
-   - [日本語](prompts/universal-prompt-ja.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [한국어](prompts/universal-prompt-ko.md)
-2. 新しい専用チャットに全文を貼り付けます。
-3. 案内に沿って進め、出力された `.ics` コードを `autopilot-interrupts.ics` として保存し、ダブルクリックでカレンダーにインポートします。
+1. 使いたい言語のプロンプトを開きます：[日本語](prompts/universal-prompt-ja.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [한국어](prompts/universal-prompt-ko.md)
+2. 新しい専用チャットの最初のメッセージとして貼り付け、その日はずっと同じチャットで進めます。
+3. ボードとカレンダーはコードブロックで出力されます。カレンダー部分を `autopilot-interrupts.ics` として保存し、ダブルクリックで取り込んでください。
 
----
+## 対応ツール
+
+| ツール | 動作方法 |
+| :--- | :--- |
+| Claude Code | ネイティブ Skill（`~/.claude/skills/`） |
+| Codex CLI | ネイティブ Skill（`~/.codex/skills/`） |
+| `SKILL.md` を読めるその他のエージェント | `skills/one-day-reset` を各ツールの skills フォルダにコピー |
+| ChatGPT、Claude.ai、Gemini など | プロンプトを貼り付けて使用。ファイルはコードブロックで出力 |
 
 ## リポジトリ構成
 
 ```text
 .
-├── README.md                                 # English
-├── README.zh-CN.md                           # 简体中文
-├── README.ja.md                              # 日本語
-├── README.ko.md                              # 한국어
-├── LICENSE
-├── skills/
-│   └── one-day-reset/
-│       ├── SKILL.md                          # コア状態機械・ソクラテス式ルール・安全ガイドライン
-│       └── references/
-│           ├── protocol-questions.md         # 朝14問 + 日中6+3問 + 夜7+1問の完全バンク
-│           ├── templates.md                  # reset-journal.md / life-game-board.md / 匿名共有カード
-│           └── calendar-ics.md               # RFC 5545 準拠 .ics 生成仕様
-└── prompts/
-    ├── universal-prompt-en.md                # コピペ用プロンプト (English)
-    ├── universal-prompt-zh.md                # コピペ用プロンプト (简体中文)
-    ├── universal-prompt-ja.md                # コピペ用プロンプト (日本語)
-    └── universal-prompt-ko.md                # コピペ用プロンプト (한국어)
+├── README.md / README.zh-CN.md / README.ja.md / README.ko.md
+├── skills/one-day-reset/
+│   ├── SKILL.md                     # 対話ルール、ルーティング、安全対策
+│   └── references/
+│       ├── protocol-questions.md    # すべての問いと掘り下げのヒント
+│       ├── templates.md             # ジャーナル・ボード・共有カードのテンプレート
+│       └── calendar-ics.md          # .ics カレンダーの仕様
+└── prompts/                         # 単体プロンプト：en / zh / ja / ko
 ```
 
----
+## 補足
 
-## クレジット & ライセンス
-
-- メソッド出典：**Dan Koe**（[letters.thedankoe.com](https://letters.thedankoe.com/)）。本プロジェクトは、公開されたプロトコルを対話型エージェントワークフローへ変換した非公式のオープンソース実装です。
-- ライセンス：**MIT**
+- **データは手元にだけ残ります。** ジャーナルとボードは、あなたが選んだフォルダ内の普通の Markdown ファイルです。誤ってコミットしないよう `.gitignore` で除外しています。
+- **これはセラピーではありません。** 問いに向き合うのがつらくなったら、いったん止めて、信頼できる人や専門家に相談してください。危機的な兆候を感じ取った場合、Skill は自動的に中断します。
+- **クレジット。** メソッドは Dan Koe（[letters.thedankoe.com](https://letters.thedankoe.com/)）によるものです。本プロジェクトは非公式の独立した実装です。
+- **ライセンス：** MIT

@@ -94,7 +94,7 @@ DTSTAMP:YYYYMMDDT000000Z
 DTSTART:YYYYMMDDT210000
 DTEND:YYYYMMDDT211500
 SUMMARY:When did I feel most alive today? When did I feel most dead?
-DESCRIPTION:Autopilot Interrupt 6/6 + Evening Synthesis.\n\nBonus walk/downtime prompts:\n1. What would change if I stopped needing people to see me as <Q9_OLD_IDENTITY>?\n2. Where in my life am I trading aliveness for safety?\n3. What's the smallest version of the person I want to become that I could be tomorrow?\n\nOpen your agent now and type "evening" to synthesize your day and build your Life Video Game Board.
+DESCRIPTION:Autopilot Interrupt 6/6 + Evening Synthesis.\n\nBonus walk/downtime prompts:\n1. What would change if I stopped needing people to see me as <Q9_OLD_IDENTITY>?\n2. Where in my life am I trading aliveness for safety?\n3. What's the smallest version of the person I want to become that I could be tomorrow?\n\nOpen your agent now and type "evening" to synthesize your day and build your Life Game Board.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Evening Synthesis Ready
