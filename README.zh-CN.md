@@ -41,28 +41,35 @@
 | 每日 | `打卡` | `check in` | `チェックイン` | `체크인` |
 | 每周 | `每周纠偏` | `steer` | `軌道修正` | `궤도 수정` |
 
-## 安装与使用
+## 快速开始
 
-### Claude Code 或 Codex CLI
+### 方式一：零安装，直接在聊天应用开聊（豆包、DeepSeek、Kimi、ChatGPT、Claude.ai、Gemini）
+
+1. 打开对应语言的独立提示词：[简体中文](prompts/universal-prompt-zh.md) · [English](prompts/universal-prompt-en.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
+2. 新建一个对话，复制代码块作为第一条消息发出去，不用选模式，直接开聊。
+
+### 方式二：一行安装 Skill（Claude Code、Codex、Cursor、Antigravity 等）
+
+```bash
+npx skills add minglang8632/one-day-reset-skill
+```
+
+安装完成后，在一个私密文件夹里打开 Agent，说一句 `开始人生重启` 即可。
+
+<details>
+<summary>手动安装（无需 Node.js）</summary>
 
 ```bash
 git clone https://github.com/minglang8632/one-day-reset-skill.git
 
 # Claude Code
-mkdir -p ~/.claude/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
 
 # Codex CLI
-mkdir -p ~/.codex/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
+mkdir -p ~/.codex/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-在一个私密文件夹里打开 Agent，说一句 `开始人生重启` 即可。
-
-### 豆包、DeepSeek、Kimi、ChatGPT 等聊天应用
-
-1. 打开对应语言的独立提示词：[简体中文](prompts/universal-prompt-zh.md) · [English](prompts/universal-prompt-en.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
-2. 新建一个对话，把全文作为第一条消息发出去，不用选模式，直接开聊。
+</details>
 
 ## 仓库结构
 

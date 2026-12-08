@@ -41,28 +41,35 @@
 | 毎日 | `チェックイン` | `check in` | `打卡` | `체크인` |
 | 毎週 | `軌道修正` | `steer` | `每周纠偏` | `궤도 수정` |
 
-## インストール
+## クイックスタート
 
-### Claude Code / Codex CLI
+### 方法1：インストール不要 — チャットアプリに貼り付けてすぐ始める（ChatGPT・Claude.ai・Gemini・豆包など）
+
+1. 言語別の単体プロンプトを開きます：[日本語](prompts/universal-prompt-ja.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [한국어](prompts/universal-prompt-ko.md)
+2. 新しいチャットの最初のメッセージとしてプロンプトを貼り付けて送れば、すぐに会話が始まります。
+
+### 方法2：1行で Skill をインストール（Claude Code・Codex・Cursor・Antigravity など）
+
+```bash
+npx skills add minglang8632/one-day-reset-skill
+```
+
+インストール後、個人フォルダでエージェントを開き、`人生リセットを始める` と伝えてください。
+
+<details>
+<summary>手動インストール（Node.js を使わない場合）</summary>
 
 ```bash
 git clone https://github.com/minglang8632/one-day-reset-skill.git
 
 # Claude Code
-mkdir -p ~/.claude/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
 
 # Codex CLI
-mkdir -p ~/.codex/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
+mkdir -p ~/.codex/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-個人フォルダでエージェントを開き、`人生リセットを始める` と伝えてください。
-
-### ChatGPT・Claude.ai・Gemini などのチャットアプリ
-
-1. 言語別の単体プロンプトを開きます：[日本語](prompts/universal-prompt-ja.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [한국어](prompts/universal-prompt-ko.md)
-2. 新しいチャットの最初のメッセージとして送れば、すぐに会話が始まります。
+</details>
 
 ## 補足
 

@@ -41,28 +41,35 @@ Runs 100% locally in your browser with zero external dependencies:
 | Daily | `check in` | `打卡` | `チェックイン` | `체크인` |
 | Weekly | `steer` | `每周纠偏` | `軌道修正` | `궤도 수정` |
 
-## Install
+## Quick start
 
-### Claude Code or Codex CLI
+### Option 1: Zero install — paste into any chat app (ChatGPT, Claude.ai, Gemini, Doubao, DeepSeek, Kimi)
+
+1. Open the standalone prompt in your language: [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
+2. Paste the prompt block as the first message of a new chat — it starts talking right away.
+
+### Option 2: One-line Skill install (Claude Code, Codex, Cursor, Antigravity, etc.)
+
+```bash
+npx skills add minglang8632/one-day-reset-skill
+```
+
+Then open your agent in a private folder and say `start a life reset`.
+
+<details>
+<summary>Manual install (without Node.js)</summary>
 
 ```bash
 git clone https://github.com/minglang8632/one-day-reset-skill.git
 
 # Claude Code
-mkdir -p ~/.claude/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
 
 # Codex CLI
-mkdir -p ~/.codex/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
+mkdir -p ~/.codex/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-Open your agent in a private folder and say `start a life reset`.
-
-### ChatGPT, Claude.ai, Gemini, Doubao and other chat apps
-
-1. Open the standalone prompt in your language: [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
-2. Paste it as the first message of a new chat — it starts talking right away.
+</details>
 
 ## Repository layout
 

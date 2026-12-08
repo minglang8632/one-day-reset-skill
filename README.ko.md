@@ -41,28 +41,35 @@
 | 매일 | `체크인` | `check in` | `打卡` | `체크인` |
 | 매주 | `궤도 수정` | `steer` | `每周纠偏` | `궤도 수정` |
 
-## 설치
+## 빠른 시작
 
-### Claude Code / Codex CLI
+### 방법 1: 설치 없이 채팅 앱에서 바로 시작 (ChatGPT, Claude.ai, Gemini, Doubao 등)
+
+1. 원하는 언어의 단독 프롬프트를 엽니다: [한국어](prompts/universal-prompt-ko.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md)
+2. 새 채팅의 첫 메시지로 프롬프트 블록을 붙여 넣으면 바로 대화가 시작됩니다.
+
+### 방법 2: 한 줄로 Skill 설치 (Claude Code, Codex, Cursor, Antigravity 등)
+
+```bash
+npx skills add minglang8632/one-day-reset-skill
+```
+
+설치 후 개인 폴더에서 에이전트를 열고 `인생 리셋 시작`이라고 말하세요.
+
+<details>
+<summary>수동 설치 (Node.js 없이 설치)</summary>
 
 ```bash
 git clone https://github.com/minglang8632/one-day-reset-skill.git
 
 # Claude Code
-mkdir -p ~/.claude/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.claude/skills/
 
 # Codex CLI
-mkdir -p ~/.codex/skills
-cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
+mkdir -p ~/.codex/skills && cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-개인 폴더에서 에이전트를 열고 `인생 리셋 시작`이라고 말하세요.
-
-### ChatGPT, Claude.ai, Gemini 등 채팅 앱
-
-1. 원하는 언어의 단독 프롬프트를 엽니다: [한국어](prompts/universal-prompt-ko.md) · [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md)
-2. 새 채팅의 첫 메시지로 보내면 바로 대화가 시작됩니다.
+</details>
 
 ## 참고
 
