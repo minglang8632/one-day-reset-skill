@@ -7,41 +7,37 @@
 
 # One-Day Life Reset
 
-**An open-source agent skill that walks you through Dan Koe's protocol from [*How to fix your entire life in 1 day*](https://letters.thedankoe.com/), one question at a time, in your own words.**
+**An open-source Agent Skill that turns Dan Koe's reflection exercises into a short conversation about your life. When the questions finish, the agent summarizes what you worked out first, then asks whether to generate a visually polished, actionable Life Game Board and set up scheduled reminders through its built-in scheduler.**
 
-Most people read the essay, bookmark it, and wake up the next morning on autopilot. This skill turns the whole protocol into something you actually do: a morning of hard questions, calendar interrupts during the day, an evening that pulls it together, and a game board you keep playing afterwards.
+## How the conversation works
 
-## The AI does not answer for you
+- **Starts with what you've said.** The agent carries your details forward as the conversation develops.
+- **Keeps questions short and limited.** Eight topics guide what to ask, with at most ten exploration questions. You can wrap up at any point.
+- **Uses your words.** The board records what you've said and leaves unresolved entries open.
 
-The essay is explicit:
+## What happens after you start
 
-> *"Do not attempt to outsource this contemplation to AI. I want you to break past the limiter that is on your mind."*
-
-Most "AI life coach" prompts ignore this and write a polished vision for you. This skill forbids it. Your agent only:
-
-- **asks one question at a time** and reflects back what your last answer reveals;
-- **pushes back once** when you reach for a comfortable excuse like "I just lack discipline";
-- **saves your exact words** to `reset-journal.md`, so you can stop and pick up again at any point in the day;
-- **builds the system around your answers**: a calendar file for the daytime interrupts and a six-part Life Game Board in the evening.
-
-## How the day works
-
-| Part | When | What happens | You get |
+| Step | Time | What happens | What you get |
 | :--- | :--- | :--- | :--- |
-| 1. Morning excavation | Morning, 30–60 min | 14 questions: tolerated pain, what your behavior says you want, anti-vision, the identity you'd have to drop, a minimum viable vision | `reset-journal.md` |
-| 2. Autopilot interrupts | During the day | Six timed questions (11:00, 13:30, 15:15, 17:00, 19:30, 21:00) plus three for walks and commutes | `autopilot-interrupts.ics` for Apple, Google or Outlook Calendar |
-| 3. Evening synthesis | Evening | 7 questions plus your constraints | `life-game-board.md`: anti-vision, vision, one-year mission, one-month boss fight, daily levers, rules |
-| Daily check-in | Every day | Did you move your levers? New identity or old defenses? | A running log on your board |
-| Weekly steering | Sundays | Sense, compare, adjust: one change for next week | An updated plan |
+| 1. Conversation & summary | About 8 questions, up to 10 | Follow one real situation toward a next action, then recap first and ask whether to build the board and reminders | Plain-language summary + confirmation |
+| 2. Life Game Board | After you confirm | A polished, actionable six-part Life Game Board in your own words (interactive HTML + local Markdown when supported) | `my-life-film.html` + `life-game-board.md` + `reset-journal.md` |
+| 3. Scheduled reminders | After you confirm (tomorrow by default) | Invokes the agent's scheduler for 11:00, 14:30, 18:00, and 21:00 reminders when supported; optional 30-night check-in | Scheduled tasks inside your agent app |
+| 4. Ongoing | Daily & Weekly | Quick daily `check in` and weekly `steer` (compare actual actions against your 30-day project, adjust one thing) | Living log on your board |
+
+## Inside `my-life-film.html`
+
+Runs 100% locally in your browser with zero external dependencies:
+
+- **Scene playback:** play, pause (`Space`), jump scenes, or replay anytime.
+- **Two-Tuesdays slider:** drag left and right to compare your 5-year unchanged Tuesday against your 3-year Tuesday.
+- **Hold-to-tear identity gate:** press and hold for 1.2 seconds to tear off your old self-label and shift into your new one.
+- **Living game board:** check off today's actions (saved locally in `localStorage`) and flip **Privacy Mode** to blur private answers before screenshotting.
 
 ## Commands
-
-Write in any language; these are just examples.
 
 | | English | 中文 | 日本語 | 한국어 |
 | :--- | :--- | :--- | :--- | :--- |
 | Start | `start a life reset` | `开始人生重启` | `人生リセットを始める` | `인생 리셋 시작` |
-| Evening | `evening` | `晚间复盘` | `夜の振り返り` | `저녁 정리` |
 | Daily | `check in` | `打卡` | `チェックイン` | `체크인` |
 | Weekly | `steer` | `每周纠偏` | `軌道修正` | `궤도 수정` |
 
@@ -61,24 +57,12 @@ mkdir -p ~/.codex/skills
 cp -r one-day-reset-skill/skills/one-day-reset ~/.codex/skills/
 ```
 
-Open your agent in a private folder where you want your journal kept, and say `start a life reset`.
+Open your agent in a private folder and say `start a life reset`.
 
 ### ChatGPT, Claude.ai, Gemini, Doubao and other chat apps
 
-Chat apps can't load skill files, so use the standalone prompt instead:
-
-1. Open the prompt in your language: [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
-2. Paste it as the first message of a new, dedicated chat and keep using that chat all day.
-3. The board and calendar arrive as code blocks. Save the calendar block as `autopilot-interrupts.ics` and double-click it to import.
-
-## Compatibility
-
-| Tool | How it runs |
-| :--- | :--- |
-| Claude Code | Native skill (`~/.claude/skills/`) |
-| Codex CLI | Native skill (`~/.codex/skills/`) |
-| Other agents that read `SKILL.md` | Copy `skills/one-day-reset` into their skills folder |
-| ChatGPT, Claude.ai, Gemini, Doubao, DeepSeek, Kimi | Copy-paste prompt; files come back as code blocks |
+1. Open the standalone prompt in your language: [English](prompts/universal-prompt-en.md) · [简体中文](prompts/universal-prompt-zh.md) · [日本語](prompts/universal-prompt-ja.md) · [한국어](prompts/universal-prompt-ko.md)
+2. Paste it as the first message of a new chat — it starts talking right away.
 
 ## Repository layout
 
@@ -86,17 +70,18 @@ Chat apps can't load skill files, so use the standalone prompt instead:
 .
 ├── README.md / README.zh-CN.md / README.ja.md / README.ko.md
 ├── skills/one-day-reset/
-│   ├── SKILL.md                     # Conversation rules, routing, safety
+│   ├── SKILL.md                     # Natural voice rules, pacing, routing & safety
+│   ├── assets/
+│   │   └── film-template.html       # Zero-dependency interactive film (en/zh/ja/ko)
 │   └── references/
-│       ├── protocol-questions.md    # All questions with probing cues
-│       ├── templates.md             # Journal, board and share-card templates
-│       └── calendar-ics.md          # .ics calendar specification
+│       ├── protocol-questions.md    # 8 topics & natural follow-up examples
+│       ├── reminders.md             # Agent-scheduled daytime reminder rules
+│       └── templates.md             # Journal & Life Game Board templates
 └── prompts/                         # Standalone prompts: en / zh / ja / ko
 ```
 
 ## Notes
 
-- **Your data stays local.** The journal and board are plain Markdown files in the folder you choose. `.gitignore` excludes them so they don't get committed by accident.
-- **This is not therapy.** If the questions bring up more than you can handle, stop and talk to someone you trust or a professional. The skill pauses itself if it detects a crisis.
-- **Credit.** The method is Dan Koe's ([letters.thedankoe.com](https://letters.thedankoe.com/)). This is an independent, unofficial implementation.
-- **License:** MIT.
+- **Local files.** The Skill writes the journal, board, and film in the current workspace and `.gitignore` excludes them. Standalone chats follow their platform's data settings. The film's blur switch changes the display only. Your words remain in the HTML file.
+- **Not therapy:** if anything feels overwhelming, stop and talk to someone you trust or a professional. The skill pauses automatically if it detects a crisis.
+- **Credit:** based on Dan Koe's protocol ([letters.thedankoe.com](https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1)). Independent, unofficial implementation. **License:** MIT.

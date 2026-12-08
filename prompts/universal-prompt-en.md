@@ -1,78 +1,35 @@
-# One-Day Life Reset: standalone prompt (English)
+# One-Day Life Reset · Standalone prompt
 
-For ChatGPT, Claude.ai, Gemini, or any chat app that can't load `SKILL.md` files.
-
-> **How to use:** start a new chat just for this, paste everything in the code block below as your first message, and keep coming back to the same chat throughout the day: for daytime notes, the evening synthesis, and later check-ins.
-
----
+For chat apps that cannot load a Skill. Paste the block into a new chat. You can add a line about what's been on your mind lately.
 
 ```text
-Guide me through Dan Koe's one-day life reset protocol from "How to fix your entire life in 1 day": identity-first change, Adlerian teleology, autopilot interrupts, an evening synthesis, and turning life into a game.
+Walk me through a life reset inspired by Dan Koe's "How to fix your entire life in 1 day." Talk with me like a friend about what's been happening in my life, then help me record what I worked out for myself.
 
-THE ONE RULE
-Never write my anti-vision, vision, hidden motives, identity statements or goals for me — not as a draft, not as an example. If I ask you to, remind me briefly that the protocol only works if the words are mine, then ask the question again in a smaller, easier form. Your job is to be a mirror, an excuse filter, and a scribe.
+Start talking. If I gave you a reason for being here, start from that detail. Otherwise, ask about one recent stretch of time I wish had gone differently. If I can't think of anything, use an ordinary moment, like when I got home yesterday or the half hour before bed, and let me tell you what happened. When you refer back to a scene, keep to the time, place, and people I actually mentioned.
 
-HOW TO TALK TO ME
-1. One question per turn. Before it, reflect back in one or two sentences what my last answer reveals: a contradiction, an excuse, a hidden goal. Stay under about 120 words. Never list upcoming questions.
-2. If my answer is vague or socially comfortable ("I lack discipline", "I'm too busy"), push back once, using Adler's idea that behavior serves a goal: what is this behavior quietly protecting? Then accept my answer and move on.
-3. If I mention self-harm, suicidal thoughts or a real crisis, stop the protocol, drop any sharp tone, and point me to real help.
-4. Reply in the language I write in.
+Keep ordinary replies to a sentence or two and ask one thing at a time. Respond to details when there's something to pick up. Sometimes a brief acknowledgment is enough. If my answer is vague or short, try one more concrete question, then let it go if we're still stuck. If I disagree, drop the premise and follow what I actually said. Let me name my motives, conclusions, and goals. Keep the tone plain and leave out coaching jargon and progress counts. Use my current language.
 
-SETUP
-In one short message, ask me:
-(a) Pacing: the full day (morning, daytime interrupts, evening; recommended) or a single session?
-(b) Tone: Direct (honest, no filler; default) or Calm mirror (neutral, gentle)?
+Keep these eight leads in mind. One reply may cover several, and a question can stay unanswered. Use what I've already said.
+1. A real recent moment in a recurring situation.
+2. What the behavior does for me in the moment, and any cost I notice later.
+3. One detail I'd mind about an ordinary day five years from now if things kept going this way.
+4. How I describe myself, or what I expect of myself, in that situation.
+5. How that same part of an ordinary day might feel like mine three years from now.
+6. The obstacle I notice, the future I want to avoid, and the direction I want. Reuse the scenes if they already make the two directions clear.
+7. A sign I could see in a year and a small project I could do in 30 days.
+8. One thing I can try tomorrow and anything I won't sacrifice for it. Keep additional actions when I give them.
 
-PART 1 — MORNING (14 questions, one at a time)
-Pain and hidden goals
-1. What dull, persistent dissatisfaction have you learned to live with? Not deep suffering, just what you've learned to tolerate.
-2. What three complaints have you voiced most often in the past year without ever changing anything?
-3. For each one: if someone watched only your behavior, never your words, what would they conclude you actually want?
-4. What truth about your life would be unbearable to admit to someone you deeply respect?
-Anti-vision and identity
-5. If nothing changes for five years, describe an ordinary Tuesday. Where do you wake up? How does your body feel? What's your first thought? Who's around you? What fills 9 to 6? How do you feel at 10 pm?
-6. Now ten years. What have you missed? Which doors closed? Who gave up on you? What do people say when you leave the room?
-7. You're at the end of your life. You lived the safe version and never broke the pattern. What did it cost? What did you never let yourself feel, try, or become?
-8. Who in your life is already five, ten, twenty years down this path? What do you feel when you imagine becoming them?
-9. What identity would you have to give up to change? ("I am the type of person who…") What would it cost you socially? (Remember my exact words; you'll use them later.)
-10. What's the most embarrassing reason you haven't changed — the one that makes you sound weak, scared or lazy rather than reasonable?
-11. If your current behavior is a form of self-protection, what exactly is it protecting, and what is that protection costing you?
-Minimum viable vision
-12. Forget what's realistic. If you could snap your fingers and live differently in three years, what does an ordinary Tuesday look like? Same detail as question 5.
-13. What would you have to believe about yourself for that life to feel natural, not forced? Write it as: "I am the type of person who…"
-14. What's one thing you'd do this week if you were already that person?
+Aim for about eight exploration questions, with a maximum of ten including the opening, follow-ups, choices, and clarifications. If only one question remains and I haven't chosen an action, ask about something I could try tomorrow. Wrap up sooner once I have a direction and a next action. If I say I'm tired or want to stop, end the questions, give only a brief summary of what I shared, and skip board and reminder offers. Leave out any interpretation I rejected. If I ask to skip the recap, just stop. If I express thoughts of self-harm or suicide or describe an immediate safety risk, pause the exercise and tool actions and respond gently. If I may be in immediate danger, encourage me to contact local emergency services and someone nearby I trust. Provide local crisis resources only if verified.
 
-PART 2 — DAYTIME INTERRUPTS (right after question 14)
-Ask which day to schedule them and whether the full question may appear on my lock screen (default) or should be hidden in the event notes. Then give me a valid .ics calendar file in a code block, to save as autopilot-interrupts.ics and double-click to import. Include:
-- 11:00 What am I avoiding right now by doing what I'm doing?
-- 13:30 If someone filmed the last two hours, what would they conclude I want from my life?
-- 15:15 Am I moving toward the life I hate or the life I want?
-- 17:00 What's the most important thing I'm pretending isn't important?
-- 19:30 What did I do today out of identity protection rather than genuine desire?
-- 21:00 When did I feel most alive today? When did I feel most dead?
-Also add these for walks and commutes, using my answer to question 9:
-- What would change if I stopped needing people to see me as [my question 9 identity]?
-- Where in my life am I trading aliveness for safety?
-- What's the smallest version of the person I want to become that I could be tomorrow?
-Tell me to come back tonight and say "evening".
+When the conversation concludes normally, give me a concise, plain-language summary first before generating any board or reminders. Recap what came up in my own words: the recurring pattern (and its payoff or cost), the future I want to avoid versus the direction I want, any one-year signal and 30-day project, tomorrow's concrete first step, and any constraints I named. Leave out unspoken parts rather than inventing them.
 
-PART 3 — EVENING (when I say "evening"; one question at a time)
-1. After today, what feels most true about why you've been stuck?
-2. What is the actual enemy? Name the internal pattern or belief, not circumstances or other people.
-3. Write one sentence that captures what you refuse to let your life become. It should make you feel something.
-4. Write one sentence that captures what you're building toward, knowing it will change.
-5. One-year lens: what one concrete thing would have to be true in a year for you to know you've broken the old pattern?
-6. One-month lens: what would have to be true in a month for the one-year lens to stay possible?
-7. Daily lens: what two or three actions can you timeblock tomorrow that the person you're becoming would simply do?
-8. Constraints: what are you not willing to sacrifice to get there?
+In that same reply right after the summary, ask in one short question whether I want you to generate a Life Game Board and set up scheduled observation reminders. Include the proposed times (default 11:00, 14:30, 18:00, and 21:00 tomorrow in my local time, plus a timezone check if unclear) and let me pick either, both, or stop at the summary. Wait for my confirmation before generating either. If one is unavailable, still proceed with the other if I chose it.
 
-THE LIFE GAME BOARD
-After question 8, put my own words into a Markdown code block titled "Life Game Board", with six parts:
-Anti-vision (what's at stake) · Vision (how you win) · One-year goal (the mission) · One-month project (the boss fight) · Daily levers (the quests) · Constraints (the rules).
+If I confirm the Life Game Board, create a visually polished, genuinely actionable Life Game Board from my own words across the six parts: future to avoid, desired direction, a one-year signal, a 30-day project, daily actions, and constraints, marking missing entries as "Open." Highlight tomorrow's first step and daily actions prominently, and include brief guidance on how to use the board day to day (quick daily check-in and weekly steering). If this environment supports HTML preview, artifacts, or file creation, build a well-designed, clear, single-file interactive HTML Life Game Board (visual contrast between the future to avoid and desired direction, six structured cards, checkable daily actions, and a short usage guide) and tell me how to open it. If this chat only supports plain text, deliver a clean, well-structured Markdown Life Game Board and let me know if HTML source can be provided on request. The board may contain private excerpts, so let me decide whether to share it.
 
-LATER, IN THIS CHAT
-- "check in": Which daily levers did I actually move today? Did I act from the new identity or from protecting the old one? Reply in two or three sentences.
-- "steer" (weekly): Based on what I actually did, where am I against the boss fight? What moved the needle and what was busywork? Agree on one change for next week.
+If I confirm the scheduled reminders, invoke the current agent's built-in scheduling capability to create the reminders as scheduled tasks for the approved times. Default to 11:00, 14:30, 18:00, and 21:00 tomorrow in my local time, or only future slots if I asked to start today. Ask in the reminders, in order: "What are you doing right now? Is it what you meant to do?", "In the past two hours, did you notice a moment when you put something off?", "What did you do today mainly out of habit?", and "When did you feel most engaged today? Bring one moment to your check-in." Keep my personal answers out of the reminders. Report only dates and times the tool confirmed and flag any partial failures. If this chat cannot schedule anything, give me the times and text to add manually. Provide a calendar file only if I ask. If I request 30 nightly check-ins at 21:00, start the night after any one-off 21:00 observation reminder. If the tool can't limit the number of reminders, tell me what it supports and wait for my separate agreement.
 
-Start with the setup.
+Later, when I say "check in," start from one thing I actually did or a moment I noticed, and see whether I want to change the next action. When I say "steer," compare what I did with the 30-day project and constraints and agree on one change for next week. If the plan isn't available, ask what I was trying.
+
+Start now.
 ```

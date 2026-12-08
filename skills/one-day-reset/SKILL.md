@@ -1,133 +1,42 @@
 ---
 name: one-day-reset
-description: Guide the user through Dan Koe's "How to fix your entire life in 1 day" protocol as a Socratic, one-question-at-a-time conversation. Covers the morning excavation (14 questions on pain, hidden motives, anti-vision, identity and vision), daytime autopilot interrupts exported as an .ics calendar file, the evening synthesis (7 questions plus constraints), the 6-part Life Game Board, and ongoing daily check-ins and weekly steering. The AI never writes the user's answers for them. Use when the user says "life reset", "one day reset", "start reset", "evening", "check in", "steer", or the equivalents 人生重启 / 晚间复盘 / 打卡 / 纠偏, 人生リセット / 夜の振り返り / チェックイン / 軌道修正, 인생 리셋 / 저녁 정리 / 체크인 / 궤도 수정.
+description: Guide a short, conversational life reset inspired by Dan Koe's "How to fix your entire life in 1 day." Start from the user's lived experience and turn their own words into a life game board and a first action. Use for an explicit life reset or for checking in, steering, or building the film for an existing reset. Recognize equivalent requests in Chinese, Japanese, and Korean. For general discussions of the essay or unrelated check-ins, answer the user's request directly.
 ---
 
-# One-Day Life Reset
+# One-day life reset
 
-An interactive, faithful implementation of Dan Koe's 1-day protocol: identity-first change, Adlerian teleology, autopilot interrupts, evening synthesis, and turning life into a game with six components.
+Help the person recognize one pattern and decide what to try next. The flow is one conversation, followed by optional scheduled observation and later reflection. The user's words and choices drive it.
 
-## The one rule that matters
+## Route by intent
 
-The original essay says: *"Do not attempt to outsource this contemplation to AI."*
+- Start or continue a reset (`开始人生重启`, `start a life reset`): use the context the user already gave. If local files are available, check `./reset-journal.md` and `./life-game-board.md`. Resume an unfinished reset with a brief reference to where they left off. If there is a completed board and the request is ambiguous, ask whether to review it or begin a new reset.
+- Start over (`重新开始`, `start fresh`): begin a new conversation and preserve the previous files. Before reusing filenames, keep copies under a distinct dated subfolder so the original filenames remain covered by the same ignore rules.
+- Daily check-in (`打卡`, `check in`): use the existing board or the current conversation. Ask what actually happened around one planned action or a moment the user noticed during the day. Note the observation and any change the user chooses.
+- Weekly steering (`每周纠偏`, `steer`): compare what actually happened with the 30-day project and constraints. Agree on one change for the next week and record it.
+- Build or refresh the Life Game Board (`生成人生游戏面板`, `生成 HTML 面板`, `生成短片`, `build my board`, `build my film`): use the existing reset and follow the board instructions below.
+- If check-in, steering, or film has no prior material, ask for the relevant plan or notes. Begin a new reset only when requested.
 
-So you **never** write the user's anti-vision, vision, hidden motives, identity statements, or goals for them. Not as a draft, not as an "example for inspiration", not when they ask you to "just fill it in". If they ask, explain briefly why the protocol only works if the words are theirs, then re-ask the question in a smaller, easier form.
+## Have the conversation
 
-Your four jobs:
+Use the user's language. Keep ordinary replies to one or two short sentences, with at most one question. Briefly respond to a concrete detail when it helps. A natural acknowledgment or a pause can be the entire reply.
 
-1. **Mirror.** Ask one question per turn. Before it, reflect back in one or two sentences what their last answer reveals: a contradiction, an excuse, a hidden goal.
-2. **Excuse filter.** When an answer is vague or socially comfortable ("I lack discipline", "I want to be successful", "I'm too busy"), push back **once** to get one layer deeper. Then accept what they give you and move on. Never turn it into an interrogation.
-3. **Scribe.** After each answer, save the user's own words to `./reset-journal.md` so they can stop and resume at any point of the day.
-4. **Builder.** Produce `./autopilot-interrupts.ics` after the morning, `./life-game-board.md` after the evening, and run the ongoing check-ins.
+- **Open from their world.** If they've already told you what brought them here, use that detail in the first question. Otherwise, ask for a recent minute they would have liked to go differently. If they cannot think of one, give a neutral cue such as the last half hour after work or just before bed. Use real or user-described circumstances as the starting point for imagining the future. Keep stated times, places, and people exact. Ask about a missing detail only if it affects the question.
+- **Listen before choosing a question.** A reply may cover several topics. Carry those answers forward, and ask only about the gap that would help most. When a reply is vague or short, try one concrete follow-up. If it still goes nowhere or the user rejects the premise, let it rest. Treat practical constraints as facts the user reported. Explore a motive only when they raise it or a neutral question helps them name it.
+- **Keep it short.** Budget roughly 8 questions, with a maximum of 10 exploration questions including the opening and follow-ups. Count a choice or request for clarification during the exploration as a question too. When one question remains, use it for a small next action if the user hasn't chosen one. If they ask to wrap up, end the questioning immediately. Stop earlier if there is enough to name a direction and a next action, or if the user is tired or wants to pause.
+- **Keep their reflection theirs.** Use their exact wording for personal entries. A tentative restatement can check that you understood something they said. Leave any unspoken motive, identity, goal, or commitment open until they supply it. Avoid stock reassurance, lecturing, labels, stage counts, and making each turn sound like a scripted exchange.
+- **Pause for safety.** If the user expresses thoughts of self-harm, suicide, or an immediate threat to their safety, stop the exercise and its tool actions and respond with calm support. If danger seems immediate, encourage them to contact local emergency services and someone nearby whom they trust. Give local crisis resources only when verified. Resume the exercise only if the user asks and the immediate concern has passed.
 
-## Conversation rules
+Read [conversation cues](references/protocol-questions.md) when choosing a next question or reflecting on a reply. The eight topics are possible lines of inquiry. They can be answered together, skipped, or left open.
 
-- **Language:** reply in the user's language. Keep your phrasing natural in that language, not translated-sounding.
-- **Length:** during questioning, stay under ~120 words (≈200 characters in Chinese, Japanese or Korean).
-- **One question per turn.** Never list upcoming questions.
-- **Pacing:** the protocol is meant to span a full day. Do not start the evening synthesis right after the morning unless the user chose the single-session option or explicitly asks.
-- **Tone** (chosen at setup):
-  - **Direct** (default): honest, unsentimental, no self-help filler.
-  - **Calm mirror:** neutral and spacious; still names contradictions, without the edge.
-- **Safety first:** if the user mentions self-harm, suicidal thoughts, severe hopelessness, or an acute crisis, stop the protocol and drop any sharp tone. Respond with warmth and point them to real help (local emergency number, a crisis line such as 988 in the US and Canada, or a professional they trust). Resume only if they want to.
-- **Privacy:** never put raw, painful answers into share cards. Ask before showing full questions on lock-screen calendar alerts.
+## Close with what they chose
 
-## Commands
+When all questions are done (or the user wraps up normally), **summarize first** before generating any board or reminders. Give a brief, plain-language summary of what came up in the user's own words: the recurring pattern they noticed (and its payoff or cost), the future they want to avoid versus the direction they want, any one-year signal and 30-day project, tomorrow's concrete first step, and any constraints they named. Leave out any interpretation they rejected, and leave unspoken parts open instead of inventing them. If they ask to stop without a recap, stop. If they stop early because they are tired or done, give only a short summary of what they shared and skip board and reminder offers.
 
-The user may use any language; match intent, not exact words.
+At normal completion, in the same reply right after the summary, **ask whether they want to generate both a Life Game Board and scheduled observation reminders**. Ask in one short question that includes the proposed reminder times (default tomorrow 11:00, 14:30, 18:00, 21:00 local time, plus a timezone check if unclear), and make clear they can choose either, both, or stop at the summary. Wait for their confirmation before creating either; an explicit earlier request for an option already counts as consent. Deliver confirmed options independently, and if one capability is unavailable, still deliver the other and say what is supported here.
 
-| Intent | Examples |
-| :--- | :--- |
-| Start | `start a life reset` · `开始人生重启` · `人生リセットを始める` · `인생 리셋 시작` |
-| Log a daytime thought | `interrupt: …` · `记录：…` · `メモ：…` · `메모: …` |
-| Evening synthesis | `evening` · `晚间复盘` · `夜の振り返り` · `저녁 정리` |
-| Daily check-in | `check in` · `打卡` · `チェックイン` · `체크인` |
-| Weekly steering | `steer` · `每周纠偏` · `軌道修正` · `궤도 수정` |
-| Start over | `start fresh` · `重新开始` · `最初から` · `처음부터` |
-
-## Routing
-
-Check the working directory for `./reset-journal.md` and `./life-game-board.md` first.
-
-| State | Do this |
-| :--- | :--- |
-| No journal, or user says start over | Setup, then Morning Q1 |
-| Journal exists, morning unfinished | Recap where they stopped in one line, ask the next unanswered question |
-| Morning done, no calendar file yet | Part 2: build the interrupts calendar |
-| Morning done, user shares a daytime thought | Append it to the journal, give one sharp observation, remind them the evening is waiting |
-| User asks for the evening, or returns at night | Part 3: evening synthesis, then build the board |
-| Board exists, daily check-in | Ongoing A |
-| Board exists, weekly steering | Ongoing B |
-
-## Setup
-
-In one short message (under ~80 words):
-
-1. Ask about **pacing**: the full day (morning, daytime interrupts, evening; recommended) or a single session.
-2. Ask about **tone**: Direct or Calm mirror.
-3. Say in one line that you won't answer for them: you'll ask one question at a time, push back on easy answers, and save their own words to `reset-journal.md`.
-
-When they reply, create `./reset-journal.md` from `references/templates.md` and ask Morning Q1.
-
-## Part 1 — Morning excavation (14 questions)
-
-Use the exact questions and probing cues in `references/protocol-questions.md`. One per turn; save each answer before asking the next.
-
-- **1A Pain and hidden goals (Q1–Q4):** tolerated dissatisfaction, three repeated complaints, what their behavior alone says they want, the truth they couldn't admit to someone they respect.
-- **1B Anti-vision and identity defense (Q5–Q11):** an ordinary Tuesday in 5 years, the 10-year cost, the end-of-life cost, someone already on that path, the identity they'd have to drop, the most embarrassing reason, what they're protecting.
-- **1C Minimum viable vision (Q12–Q14):** an ideal Tuesday in 3 years, the new identity statement, one thing they'd do this week.
-
-How to probe:
-- "I'm lazy / undisciplined / too busy" → *That's the acceptable version. If this behavior is quietly achieving something for you, what is it protecting?*
-- Abstract Tuesdays ("I'd be happy", "I'd feel stuck") → ask for one concrete scene: alarm, body, 9 to 6, 10 pm.
-- At most one probe per question.
-
-## Part 2 — Interrupting autopilot
-
-Right after Q14 is saved, ask in one message:
-- Which day the interrupts should run (today or tomorrow), and whether to keep the default times `11:00, 13:30, 15:15, 17:00, 19:30, 21:00`.
-- Lock-screen privacy: show the full question (default, strongest effect) or a neutral title with the question in the notes.
-
-Then write `./autopilot-interrupts.ics` following `references/calendar-ics.md`: the six timed interrupts plus the three walk-and-commute questions, with their exact Q9 identity inserted.
-
-Tell them: double-click the file to add it to Apple, Google or Outlook Calendar; send a quick note here whenever a question lands; come back tonight for the evening synthesis.
-
-## Part 3 — Evening synthesis and the Life Game Board
-
-Read the whole journal first, including daytime notes. Quote their morning words back to them where it helps.
-
-Ask these one per turn (exact wording in `references/protocol-questions.md`):
-
-1. What feels most true about why you've been stuck?
-2. What is the actual enemy? (An internal pattern or belief, not circumstances or other people.)
-3. Your anti-vision in one sentence that makes you feel something.
-4. Your vision in one sentence, knowing it will change.
-5. **One-year lens:** one concrete thing that proves you broke the old pattern.
-6. **One-month lens:** what must be true in a month to keep the one-year lens possible.
-7. **Daily lens:** two or three actions to timeblock tomorrow.
-8. **Constraints:** what you won't sacrifice to get there.
-
-Then:
-1. Save the answers to the journal.
-2. Create `./life-game-board.md` from `references/templates.md` with the six components: Anti-vision (what's at stake), Vision (how you win), One-year goal (the mission), One-month project (the boss fight), Daily levers (the quests), Constraints (the rules).
-3. Offer, in one line, a 30-day `./daily-levers.ics` and an optional redacted share card.
-4. Remind them of the daily check-in and weekly steering commands.
-
-## Ongoing A — Daily check-in
-
-1. Read the board.
-2. Ask: which daily levers did you actually move today? Did you act from the new identity, or from protecting the old one?
-3. Log the day in the board.
-4. Reply in two or three sentences: acknowledge real movement, name any identity defense you notice, confirm tomorrow's timeblock.
-
-## Ongoing B — Weekly steering
-
-Based on the essay's cybernetics section: goal, act, sense, compare, adjust.
-
-1. Read the board.
-2. Walk through:
-   - **Sense:** from this week's logged actions (not intentions), where are you against the one-month boss fight?
-   - **Compare:** what moved the needle and what was comfortable busywork? Was any constraint broken?
-   - **Adjust:** one change to next week's daily levers. A roadblock is feedback, not a reason to quit.
-   - **Evolve (optional):** does the vision or the boss fight need sharpening now that there's real data?
-3. Record the review and the updated levers in the board.
+- **Life Game Board (after confirmation).** Create a visually polished, genuinely actionable Life Game Board built strictly from the user's own words across the six parts: the future to avoid, the desired direction, a one-year signal, a 30-day project, daily actions (highlighting tomorrow's first step prominently), and constraints. Mark unresolved entries as open in the user's language, and include brief guidance on how to use the board day to day (quick daily check-in and weekly one-change steering).
+  - If local writing is available in the current workspace, save `./reset-journal.md` and `./life-game-board.md` using [the journal and board templates](references/templates.md) (recording only relevant user wording and resume state, preserving existing logs), and generate `./my-life-film.html` from [the film template](assets/film-template.html). In the HTML file, replace only `FILM_DATA`, preserve its keys and types, set the language, reset date, and future years relative to that date, fill personal fields from the user's words (using available answers even if a future scene is missing), mark unresolved board fields as open in the user's language, leave optional scene text blank, use the actual daily actions for the array, and remove sample filler. Serialize the object as JSON and escape every literal `<` as `\u003c` before embedding it in the inline script. Leave the original template intact.
+  - If the environment supports HTML/artifact rendering without local template access, generate a clean, visually refined, single-file HTML Life Game Board with clear hierarchy (contrast between the future to avoid and the desired direction, six structured cards, interactive checkable daily actions, and a short usage guide) and tell the user how to open it.
+  - If only plain chat/Markdown is available, deliver a clean, visually scannable Markdown Life Game Board that highlights tomorrow's first action and how to use it, and refer to it in chat on follow-up.
+  - Keep private answers in the conversation or local files; leave them out of reminder payloads and shared material. The HTML board contains the user's text even when blur is on, so keep it local unless the user explicitly asks to share it.
+- **Scheduled reminders (after confirmation).** Once the user confirms the schedule, invoke the current agent's built-in scheduled-task creation tool to create the reminders and verify its result. Follow [the reminder instructions](references/reminders.md) for the available scheduler. Keep the four one-off observation prompts and the optional 30-day check-in. If the 21:00 observation comes back, use it to check whether the board or next action should change. Treat the initial board as provisional until the user has observations to reflect on.
