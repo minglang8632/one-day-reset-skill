@@ -19,7 +19,7 @@
 
 | Step | Time | What happens | What you get |
 | :--- | :--- | :--- | :--- |
-| 1. Conversation & summary | About 8 questions, up to 10 | Follow one real situation toward a next action, then recap first and ask whether to build the board and reminders | Plain-language summary + confirmation |
+| 1. Conversation & advice | About 8 questions, up to 10 | Follow one real situation toward a next action, recap first, offer 2–3 candid suggestions grounded in accessible past chats/projects (or this chat), then ask whether to build the board and reminders | Summary + candid advice + confirmation |
 | 2. Life Game Board | After you confirm | A polished, actionable six-part Life Game Board in your own words (interactive HTML + local Markdown when supported) | `my-life-film.html` + `life-game-board.md` + `reset-journal.md` |
 | 3. Scheduled reminders | After you confirm (tomorrow by default) | Invokes the agent's scheduler for 11:00, 14:30, 18:00, and 21:00 reminders when supported; optional 30-night check-in | Scheduled tasks inside your agent app |
 | 4. Ongoing | Daily & Weekly | Quick daily `check in` and weekly `steer` (compare actual actions against your 30-day project, adjust one thing) | Living log on your board |
